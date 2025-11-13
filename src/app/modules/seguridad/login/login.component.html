@@ -1,0 +1,63 @@
+<section class="login-block">
+  <div class="container-compartido">
+    <div class="container-izq">
+      <img src="img/angular-logo.png" style="width: 180px" />
+    </div>
+    <div class="container-derecho">
+      <div>
+        <div class="mostrar-contenedor">
+          <div>
+            <h2 style="color: #333435;">¡Bienvenido!</h2>
+            <p>Inicia sesión</p>
+          </div>
+          <div>
+            <div>
+              <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+                <br />
+                <div class="center-items">
+                  <mat-form-field class="name-field" appearance="outline">
+                    <mat-label for="correo-input" style="color:#000000;">Correo</mat-label>
+                    <input matInput type="email" formControlName="correo" id="correo-input"
+                      [ngClass]="{'is-invalid': (formGroup.controls['correo'].value === '' || formGroup.controls['correo'].value == undefined) && formGroup.controls['correo'].hasError('pattern')}">
+
+                    <mat-error *ngIf="formGroup.controls['correo']?.hasError('required')">*Campo requerido</mat-error>
+                    <mat-error *ngIf="formGroup.controls['correo']?.hasError('pattern')">*El correo no tiene el formato correcto.</mat-error>
+                  </mat-form-field>
+                </div>
+
+                <br />
+                
+                <div>
+                  <span class="bmd-form-group">
+
+                    <mat-form-field class="name-field" appearance="outline">
+                      <mat-label for="password-input" style="color:#000000;">Contraseña</mat-label>
+                      <input matInput [type]="hide ? 'password' : 'text'" formControlName="password"
+                        [ngClass]="{'is-invalid': this.submitted && formGroup.controls['password'].errors}"
+                        id="password-input">
+                      <mat-icon matSuffix (click)="hide = !hide"
+                        style="cursor: pointer; margin-top: 6px; margin-left: 8px"
+                        *ngIf="this.formGroup.controls['password']?.value?.length">{{ hide ? "visibility_off" :
+                        "visibility" }}
+                      </mat-icon>
+                      <mat-error *ngIf="formGroup.controls['password']?.hasError('required')">*Campo requerido</mat-error>
+                    </mat-form-field>
+                  </span>
+                </div>                
+                <div class="etiqueta-container">
+                  <label (click)="NuevoCliente()"  class="text d-md-block registrarse">Registrarse</label>
+                </div>
+
+                <div class="center-items">
+                  <button mat-raised-button type="submit" class="btn btn-round btn-primary btn-sm">Iniciar
+                    sesión</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<nav #navbar class="navbar navbar-expand-lg navbar-absolute">
+    <div class="container-fluid">
+        <div class="navbar-wrapper">
+            <button mat-raised-button *ngIf="!mostrar"
+                class="btn btn-just-icon btn-white btn-fab btn-round navbar-toggler">
+                <i class="material-icons text_align-center visible-on-sidebar-regular">more_vert</i>
+                <i class="material-icons design_bullet-list-67 visible-on-sidebar-mini">view_list</i>
+            </button>
+            <div class="navbar-minimize">
+                <button mat-raised-button *ngIf="!mostrar"
+                    class="btn btn-just-icon btn-white btn-fab btn-round">
+                    <i class="material-icons text_align-center visible-on-sidebar-regular">more_vert</i>
+                    <i class="material-icons design_bullet-list-67 visible-on-sidebar-mini">view_list</i>
+                </button>
+            </div>
+            <button mat-raised-button *ngIf="mostrar"
+                class="btn btn-just-icon btn-white btn-fab btn-round">
+                <i class="material-icons text_align-center">arrow_back</i>
+            </button>
+            <div class="navegacion">
+                <span class="navbar-brand nav-titulo nav-min-titulo"> {{ TituloPagina }}</span>
+                <span class="navbar-brand hide-sm ml-0 hidden-md">
+                </span>
+            </div>
+        </div>
+        <div class="justify-content-end">
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link nav-usuario" style="padding: 0.5vw;" [attr.href]="null"
+                        id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" [matMenuTriggerFor]="accountMenu">
+                        <i class="material-icons">person</i> {{ objUsuario.nombre +  ' ' + objUsuario.apellidoPaterno }}
+                    </a>
+                    <mat-menu #accountMenu="matMenu" class="mat-menu-toolbar cerrar-sesion" xPosition="before">
+                        <button mat-menu-item (click)="cerrarSesion()"><span class="menu-item-span-toolbar">Cerrar
+                                sesión</span></button>
+                    </mat-menu>
+
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" style="padding: 1vw;" (click)="openRightbar()">
+                        <i class="material-icons text_align-center">add_shopping_cart</i>
+                        
+                        <span class="notification">{{lstRelArticuloCliente.length}}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

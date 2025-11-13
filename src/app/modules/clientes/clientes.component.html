@@ -1,0 +1,134 @@
+<div class="main-content-bandeja">
+    <div class="card ">
+        <div class="card-header">
+            <div class="card-title">
+
+            </div>
+        </div>
+        <div class="card-body ">
+            <div class="container-solicitud">
+                <div class="tabla-container">
+                    <div class="mat-elevation-z8" style="overflow: auto;">
+                        <div class="card-body">
+                            <form [formGroup]="formGroupClientes">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Nombre</mat-label>
+                                            <input matInput type="text" formControlName="nombre" maxlength="100"
+                                                required>
+                                            <mat-error *ngIf="formGroupClientes.controls['nombre'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Apellido paterno</mat-label>
+                                            <input matInput type="text" formControlName="apellidoPaterno" maxlength="50"
+                                                required>
+                                            <mat-error
+                                                *ngIf="formGroupClientes.controls['apellidoPaterno'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Apellido materno</mat-label>
+                                            <input matInput type="text" formControlName="apellidoMaterno" maxlength="50"
+                                                required>
+                                            <mat-error
+                                                *ngIf="formGroupClientes.controls['apellidoMaterno'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Dirección</mat-label>
+                                            <input matInput type="text" formControlName="direccion" maxlength="250"
+                                                required>
+                                            <mat-error
+                                                *ngIf="formGroupClientes.controls['direccion'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Correo</mat-label>
+                                            <input matInput type="text" formControlName="correo" maxlength="100"
+                                                required>
+                                            <mat-error
+                                                *ngIf="this.formGroupClientes.get('correo')?.errors?.['required']">El
+                                                correo es requerido.</mat-error>
+                                            <mat-error
+                                                *ngIf="this.formGroupClientes.get('correo')?.errors?.['email']">El
+                                                correo
+                                                no tiene el formato correcto.</mat-error>
+                                            <mat-error
+                                                *ngIf="this.formGroupClientes.get('correo')?.errors?.['tooManySegments']">El
+                                                correo tiene demasiadas extensiones de dominio.</mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <section class="mat-form-custom-detail">
+                                            <mat-checkbox color="primary" formControlName="cambiarPass"
+                                                labelPosition='after' (change)="cambiarPassword($event.checked)">
+                                                Cambiar contraseña</mat-checkbox>
+                                        </section>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="formGroupClientes.controls['cambiarPass'].value == true"
+                                    style="margin-top: 2%;">
+                                    <div class="col-md-12">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Contraseña</mat-label>
+                                            <input matInput [type]="hide ? 'password' : 'text'" formControlName="password" maxlength="50"
+                                                required>
+                                            <mat-error
+                                                *ngIf="formGroupClientes.controls['password'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                            <mat-icon matSuffix (click)="hide = !hide"
+                                                style="cursor: pointer; margin-top: 6px; margin-left: 8px"
+                                                *ngIf="this.formGroupClientes.controls['password']?.value?.length">{{
+                                                hide ? "visibility_off" :
+                                                "visibility" }}
+                                            </mat-icon>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <mat-form-field class="example-full-width" style="width: 100%;">
+                                            <mat-label>Confirmar contraseña</mat-label>
+                                            <input matInput [type]="hideConfirm ? 'password' : 'text'"
+                                                formControlName="confirmarPassword" maxlength="50" required>
+                                            <mat-error
+                                                *ngIf="formGroupClientes.controls['confirmarPassword'].hasError('required')"
+                                                [innerHTML]="'*Campo requerido'">
+                                            </mat-error>
+                                            <mat-icon matSuffix (click)="hideConfirm = !hideConfirm"
+                                                style="cursor: pointer; margin-top: 6px; margin-left: 8px"
+                                                *ngIf="this.formGroupClientes.controls['confirmarPassword']?.value?.length">{{
+                                                hideConfirm ? "visibility_off" :
+                                                "visibility" }}
+                                            </mat-icon>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer">
+                            <div class="text-right">
+                                <button mat-raised-button type="submit" class="btn btn-round btn-primary btn-sm"
+                                    (click)="Guardar()">Guardar</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

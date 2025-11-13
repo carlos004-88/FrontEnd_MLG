@@ -1,0 +1,263 @@
+.mat-tooltip {
+    background-color:#0d47a1  !important;
+    font-size: 11px !important;
+    color: white !important;
+  }
+
+.example-full-width {
+  width: -webkit-fill-available !important;
+}
+
+.mat-mdc-form-field {
+  width: -webkit-fill-available !important;
+}
+
+.mat-mdc-dialog-container {
+  .mdc-dialog__surface {
+    box-shadow: none !important;
+    background-color: transparent !important;
+  }
+}
+
+.mdc-text-field {
+    border-top-left-radius: var(--mdc-shape-small, 4px);
+    border-top-right-radius: var(--mdc-shape-small, 4px);
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    display: inline-flex;
+    align-items: baseline;
+    padding: 0 !important ; 
+    position: relative;
+    overflow: hidden;
+    will-change: opacity,transform,color;
+}
+
+.mdc-text-field--filled {
+  background-color: transparent !important;
+  height: 37px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background-color: transparent !important;
+}
+
+.mdc-line-ripple::before {
+  height: 1px !important;
+  border-bottom-color: #dedede ;
+  position: absolute !important;
+  width: 100% !important;
+  pointer-events: none !important;
+  transform: scaleY(1.0001) !important;
+}
+
+.mdc-text-field--disabled .mdc-line-ripple::before {
+  border-bottom-width: 1px;
+  border-bottom-style: dashed !important;
+  border-bottom-color: white !important;
+  background-color: rgba(0, 0, 0, 0.42);
+}
+
+.mdc-floating-label {
+  color: black ;
+}
+
+.mdc-text-field--focused:not(.mdc-text-field--disabled) .mdc-floating-label {
+  color: #0d47a1 ;
+}
+
+mat-form-field.mat-form-field-disabled input.mdc-text-field__input {
+  color: gray !important;
+}
+
+.mdc-icon-button mat-icon {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-mdc-icon-button svg, .mat-mdc-icon-button img {
+  width: var(--mdc-icon-button-icon-size, 15px) !important;
+  height: var(--mdc-icon-button-icon-size, 15px) !important;
+}
+
+/* clase para select que tengan botón de borrar lo seleccionado */
+.selectedMatSelect {
+  .mat-mdc-select-arrow {
+      opacity: 0;
+  }
+}
+
+.btn-custom{
+  height: min-content !important;
+}
+
+.icon-padding{
+  padding-right: 5px !important;
+}
+
+/* Diseño de select que sean de tipo multiple y no esten deshabilitados */
+.mat-primary .mat-mdc-option-multiple {
+  mat-pseudo-checkbox {
+    background: transparent !important;
+    color: #0d47a1 !important;
+  }
+  
+  .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full::after {
+    color: #0d47a1 !important;
+  }
+
+  .mat-pseudo-checkbox-full {
+    border: none !important;
+  }
+}
+
+.mat-primary .mat-mdc-option-multiple.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+  color: #0d47a1 !important;
+}
+
+.mat-primary .mat-mdc-option-multiple.mdc-list-item--selected:hover:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+  color: #fff !important;
+}
+
+.mat-mdc-option-multiple:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option-multiple:focus:not(.mdc-list-item--disabled) {
+  background-color: #0d47a1!important;
+  color: #fff!important;
+  box-shadow: 0 4px 20px 0 rgba(0,0,0,.14), 0 7px 10px -5px rgba(156,39,176,.4);
+  transition: 150ms linear !important;
+  font-family: Roboto,"Helvetica Neue",sans-serif !important;
+  border-radius: 2px !important;
+  font-size: inherit !important;
+  font-weight: 300 !important;
+  line-height: 1.125 !important;
+  span {
+    color:#fff !important;
+
+  }
+}
+
+/* Diseño de select generales */
+.mat-mdc-select {
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.125;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Diseño de select que no sean de tipo multiple ni esten deshabilitados */
+.mat-mdc-option:hover:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple),
+.mat-mdc-option:focus:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple),
+.mat-mdc-option.mat-mdc-option-active:not(.mat-mdc-option-multiple),
+.mat-mdc-option.mdc-list-item--selected:not(.mat-mdc-option-multiple):not(.mdc-list-item--disabled) {
+  background-color: #0d47a1!important;
+  color: #fff!important;
+  box-shadow: 0 4px 20px 0 rgba(0,0,0,.14), 0 7px 10px -5px rgba(156,39,176,.4);
+  transition: 150ms linear !important;
+  font-family: Roboto,"Helvetica Neue",sans-serif !important;
+  border-radius: 2px !important;
+  font-size: inherit !important;
+  font-weight: 300 !important;
+  line-height: 1.125 !important;
+  span {
+    color:#fff !important;
+
+  }
+  .mat-primary .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+    color: #0d47a1 !important;
+  }
+  mat-pseudo-checkbox {
+    display: none !important;
+    background: transparent !important;
+  }
+  
+  .mat-pseudo-checkbox-full {
+    border: none !important;
+  }
+}
+
+.mat-mdc-form-field {
+  display: inline-block;
+  position: relative;
+  text-align: left !important;
+  margin: 15px 0;
+  height: 36px;
+  padding: 0px 8px;
+  display: block !important;
+  width: 100% !important;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.125;
+
+  font-family: Roboto,"Helvetica Neue",sans-serif;
+}
+
+::placeholder {
+  font-size: 14px !important;
+  letter-spacing: normal;
+}
+mat-label {
+  font-size: 14px !important;
+  letter-spacing: normal;
+}
+
+.text-area > div.mat-mdc-text-field-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  height: -webkit-fill-available !important;
+}
+
+.text-area {
+  height: auto;
+  textarea {
+    height: auto;
+  }
+}
+
+.mat-hint-date-format {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+mat-icon {
+  z-index: 1000;
+}
+mat-hint {
+  margin-left: -5%;
+  font-size: 8pt !important;
+  margin-top: -2px;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  overflow: hidden !important;
+}
+.mat-form-field-invalid .mat-form-field-underline {
+  background-color: red !important;
+}
+
+.custom-label {
+  color: black;
+}
+.custom-padding{
+  padding: 0px !important;
+}
+
+.mat-form-field-invalid .custom-label {
+  color: red !important;
+}
+
+.mat-input-element {
+  width: 100px !important;
+}
+
+label {
+  margin-bottom: 0px !important;
+}
+
+/*
+* Ajusta matprefix al nivel del texto en el input
+*/
+.mat-mdc-form-field-icon-prefix {
+  padding-top: 8px !important;
+}
